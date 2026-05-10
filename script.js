@@ -1,8 +1,3 @@
-/**
- * Portfolio JavaScript
- * Handles all interactive functionality for the portfolio website
- */
-
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize all components
     initNavigation();
@@ -204,6 +199,28 @@ function initPortfolioFilter() {
 function initContactForm() {
     const form = document.getElementById('contactForm');
     const submitBtn = form.querySelector('.btn-submit');
+    const formNote = document.getElementById('formNote');
+    const emailConfig = window.EMAILJS_CONFIG || {};
+    const destinationEmail = emailConfig.recipientEmail || 'alixjhonescoba@gmail.com';
+    const isPlaceholder = (value) => !value || value.startsWith('YOUR_');
+    const isEmailJsConfigured =
+        typeof emailjs !== 'undefined' &&
+        !isPlaceholder(emailConfig.publicKey) &&
+        !isPlaceholder(emailConfig.serviceId) &&
+        !isPlaceholder(emailConfig.templateId);
+
+    if (isEmailJsConfigured) {
+        emailjs.init({
+            publicKey: emailConfig.publicKey
+        });
+
+        if (formNote) {
+            formNote.textContent = `Messages are sent directly to ${destinationEmail}.`;
+        }
+    } else if (formNote) {
+        formNote.textContent =
+            `Finish EmailJS setup in emailjs-config.js to send directly to ${destinationEmail}.`;
+    }
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -249,31 +266,85 @@ function initContactForm() {
         // Show loading state
         submitBtn.classList.add('loading');
         submitBtn.disabled = true;
+        if (formNote) {
+            formNote.textContent = isEmailJsConfigured
+                ? 'Sending your message...'
+                : 'Opening your email app...';
+            formNote.classList.remove('error');
+        }
 
-        // Simulate form submission (replace with actual API call)
         try {
-            await simulateFormSubmission({ name, email, subject, message });
+            if (isEmailJsConfigured) {
+                await emailjs.send(emailConfig.serviceId, emailConfig.templateId, {
+                    name,
+                    email,
+                    subject,
+                    message,
+                    from_name: name,
+                    from_email: email,
+                    from_subject: subject,
+                    to_email: destinationEmail,
+                    reply_to: email
+                });
+            } else {
+                const emailBody = [
+                    `Name: ${name}`,
+                    `Email: ${email}`,
+                    '',
+                    'Message:',
+                    message
+                ].join('\n');
 
-            // Show success state
+                const mailtoUrl =
+                    `mailto:${destinationEmail}?subject=${encodeURIComponent(subject)}` +
+                    `&body=${encodeURIComponent(emailBody)}`;
+
+                window.location.href = mailtoUrl;
+            }
+
             submitBtn.classList.remove('loading');
             submitBtn.classList.add('success');
-            submitBtn.querySelector('.btn-text').textContent = 'Message Sent!';
+            submitBtn.querySelector('.btn-text').textContent = isEmailJsConfigured
+                ? 'Message Sent!'
+                : 'Email Draft Opened';
 
-            // Reset form
             form.reset();
+            clearErrors();
 
-            // Reset button after delay
+            if (formNote) {
+                formNote.textContent = isEmailJsConfigured
+                    ? `Your message was sent to ${destinationEmail}.`
+                    : `Your message is addressed to ${destinationEmail}. Press send in your email app to deliver it.`;
+            }
+
             setTimeout(() => {
                 submitBtn.classList.remove('success');
                 submitBtn.disabled = false;
                 submitBtn.querySelector('.btn-text').textContent = 'Send Message';
-            }, 3000);
+                if (formNote) {
+                    formNote.textContent = isEmailJsConfigured
+                        ? `Messages are sent directly to ${destinationEmail}.`
+                        : `Finish EmailJS setup in emailjs-config.js to send directly to ${destinationEmail}.`;
+                }
+            }, 4000);
 
         } catch (error) {
-            // Handle error
             submitBtn.classList.remove('loading');
             submitBtn.disabled = false;
-            alert('There was an error sending your message. Please try again.');
+            if (formNote) {
+                const errorMessage = error && typeof error.text === 'string'
+                    ? error.text
+                    : error && typeof error.message === 'string'
+                        ? error.message
+                        : 'Unknown EmailJS error';
+
+                console.error('EmailJS send failed:', error);
+
+                formNote.textContent = isEmailJsConfigured
+                    ? `Unable to send the message: ${errorMessage}`
+                    : `Unable to open your email app. Please email ${destinationEmail} directly.`;
+                formNote.classList.add('error');
+            }
         }
     });
 
@@ -358,19 +429,6 @@ function clearErrors() {
 function isValidEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
-}
-
-/**
- * Simulate form submission (replace with actual API integration)
- */
-function simulateFormSubmission(data) {
-    return new Promise((resolve) => {
-        // Simulate network delay
-        setTimeout(() => {
-            console.log('Form submitted:', data);
-            resolve({ success: true });
-        }, 1500);
-    });
 }
 
 /**

@@ -1176,6 +1176,16 @@ p {
     background: #27ae60;
 }
 
+.form-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.form-note.error {
+    color: var(--accent-color);
+}
+
 /* ===================================
    Footer
    =================================== */
