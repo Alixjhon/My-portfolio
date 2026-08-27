@@ -1,581 +1,1214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Professional Full-Stack & IoT Developer Portfolio - Alix John Escobal specializes in web development and IoT solutions.">
-    <meta name="keywords" content="web developer, full-stack developer, IoT developer, Arduino, JavaScript, Node.js, portfolio">
+    <meta
+      name="description"
+      content="Professional Full-Stack & IoT Developer Portfolio - Alix John Escobal specializes in web development and IoT solutions."
+    />
+    <meta
+      name="keywords"
+      content="web developer, full-stack developer, IoT developer, Arduino, JavaScript, Node.js, portfolio"
+    />
     <title>Alix John Escobal | Full-Stack Developer</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <!-- Theme Toggle -->
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <svg class="sun-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      <svg class="sun-icon" viewBox="0 0 24 24" width="24" height="24">
+        <path
+          fill="currentColor"
+          d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"
+        />
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" width="24" height="24">
+        <path
+          fill="currentColor"
+          d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"
+        />
+      </svg>
     </button>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">Alix<span>.dev</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span class="hamburger"></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
-            </ul>
-        </div>
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">Alix<span>.dev</span></a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span class="hamburger"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#gap-analysis" class="nav-link">Growth Plan</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
+        </ul>
+      </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <span class="hero-greeting">Hello, I'm</span>
-                <h1 class="hero-name">Alix John Escobal</h1>
-                <h2 class="hero-title">Full-Stack & <span class="highlight">IoT Developer</span></h2>
-                <p class="hero-description">
-                    I build exceptional digital experiences and smart IoT solutions. 
-                    From responsive websites to connected devices, I turn ideas into reality.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#portfolio" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-                <div class="hero-social">
-                    <a href="https://github.com/Alixjhon" target="_blank" rel="noopener" aria-label="GitHub" class="social-link">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24.792.774 24 0 22.222 0h.003z"/></svg>
-                    </a>
-                    <a href="mailto:alixjhonescoba@gmail.com" aria-label="Email" class="social-link">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-image">
-                    <div class="code-block">
-                        <span class="code-line"><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {</span>
-                        <span class="code-line">  <span class="code-property">name</span>: <span class="code-string">"Alix"</span>,</span>
-                        <span class="code-line">  <span class="code-property">skills</span>: [<span class="code-string">"Web"</span>, <span class="code-string">"IoT"</span>],</span>
-                        <span class="code-line">  <span class="code-property">passion</span>: <span class="code-string">"∞"</span></span>
-                        <span class="code-line">};</span>
-                    </div>
-                </div>
-            </div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-greeting">Hello, I'm</span>
+          <h1 class="hero-name">Alix John Escobal</h1>
+          <h2 class="hero-title">
+            Full-Stack & <span class="highlight">IoT Developer</span>
+          </h2>
+          <p class="hero-description">
+            I build exceptional digital experiences and smart IoT solutions.
+            From responsive websites to connected devices, I turn ideas into
+            reality.
+          </p>
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          </div>
+          <div class="hero-social">
+            <a
+              href="https://github.com/Alixjhon"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+              class="social-link"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              class="social-link"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24.792.774 24 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+            <a
+              href="mailto:alixjhonescoba@gmail.com"
+              aria-label="Email"
+              class="social-link"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
+        <div class="hero-visual">
+          <div class="hero-image">
+            <div class="code-block">
+              <span class="code-line"
+                ><span class="code-keyword">const</span>
+                <span class="code-variable">developer</span> = {</span
+              >
+              <span class="code-line">
+                <span class="code-property">name</span>:
+                <span class="code-string">"Alix"</span>,</span
+              >
+              <span class="code-line">
+                <span class="code-property">skills</span>: [<span
+                  class="code-string"
+                  >"Web"</span
+                >, <span class="code-string">"IoT"</span>],</span
+              >
+              <span class="code-line">
+                <span class="code-property">passion</span>:
+                <span class="code-string">"∞"</span></span
+              >
+              <span class="code-line">};</span>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll Down</span>
+        <div class="scroll-arrow"></div>
+      </div>
     </section>
 
     <!-- About Section -->
     <section class="about section" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="about-image-wrapper">
-                        <img src="img/profile.jpg" alt="Alix John Escobal" class="about-img">
-                        <div class="about-image-status">
-                            <span class="status-dot"></span>
-                            <span>Available for work</span>
-                        </div>
-                    </div>
-                    <div class="about-image-accent"></div>
-                    <div class="about-image-badge">
-                        <span>👋 Hi, That's Me!</span>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h3>A passionate developer dedicated to creating impactful solutions</h3>
-                    <p>
-                        Hi! I'm Alix, a 21-year-old developer based in the Philippines, 
-                        passionate about building innovative web applications and IoT systems. 
-                        I combine technical expertise with creative problem-solving to deliver 
-                        solutions that make a real difference.
-                    </p>
-                    <p>
-                        My journey in tech started with a curiosity for how things work, 
-                        which naturally evolved into a career in development. I believe in 
-                        continuous learning and staying ahead of industry trends to provide 
-                        the best solutions for my clients.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <span class="stat-number">4+</span>
-                            <span class="stat-label">Years Learning</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label">Projects</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Dedication</span>
-                        </div>
-                    </div>
-                    <div class="about-cta">
-                        <a href="#contact" class="btn btn-primary">
-                            Let's Work Together
-                            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-                        </a>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <div class="about-image-wrapper">
+              <img
+                src="img/profile.jpg"
+                alt="Alix John Escobal"
+                class="about-img"
+              />
+              <div class="about-image-status">
+                <span class="status-dot"></span>
+                <span>Available for work</span>
+              </div>
             </div>
+            <div class="about-image-accent"></div>
+            <div class="about-image-badge">
+              <span>👋 Hi, That's Me!</span>
+            </div>
+          </div>
+          <div class="about-text">
+            <h3>
+              A passionate developer dedicated to creating impactful solutions
+            </h3>
+            <p>
+              Hi! I'm Alix, a 21-year-old developer based in the Philippines,
+              passionate about building innovative web applications and IoT
+              systems. I combine technical expertise with creative
+              problem-solving to deliver solutions that make a real difference.
+            </p>
+            <p>
+              My journey in tech started with a curiosity for how things work,
+              which naturally evolved into a career in development. I believe in
+              continuous learning and staying ahead of industry trends to
+              provide the best solutions for my clients.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <span class="stat-number">4+</span>
+                <span class="stat-label">Years Learning</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Dedication</span>
+              </div>
+            </div>
+            <div class="about-cta">
+              <a href="#contact" class="btn btn-primary">
+                Let's Work Together
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path
+                    fill="currentColor"
+                    d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Services Section -->
     <section class="services section" id="services">
-        <div class="container">
-            <h2 class="section-title">What I Offer</h2>
-            <p class="section-subtitle">Comprehensive solutions tailored to your needs</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    </div>
-                    <h3>Web Development</h3>
-                    <p>Custom websites and web applications built with modern technologies. Responsive, fast, and optimized for performance.</p>
-                    <ul class="service-features">
-                        <li>Responsive Design</li>
-                        <li>E-commerce Solutions</li>
-                        <li>CMS Development</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></svg>
-                    </div>
-                    <h3>Full-Stack Solutions</h3>
-                    <p>End-to-end application development from database design to frontend interfaces. Scalable and maintainable code.</p>
-                    <ul class="service-features">
-                        <li>Backend APIs</li>
-                        <li>Database Design</li>
-                        <li>Authentication Systems</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
-                    </div>
-                    <h3>IoT Development</h3>
-                    <p>Smart device programming and connected systems using Arduino and other platforms. Bring your hardware ideas to life.</p>
-                    <ul class="service-features">
-                        <li>Arduino Programming</li>
-                        <li>Sensor Integration</li>
-                        <li>Automation Systems</li>
-                    </ul>
-                </div>
+      <div class="container">
+        <h2 class="section-title">What I Offer</h2>
+        <p class="section-subtitle">
+          Comprehensive solutions tailored to your needs
+        </p>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48">
+                <path
+                  fill="currentColor"
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                />
+              </svg>
             </div>
+            <h3>Web Development</h3>
+            <p>
+              Custom websites and web applications built with modern
+              technologies. Responsive, fast, and optimized for performance.
+            </p>
+            <ul class="service-features">
+              <li>Responsive Design</li>
+              <li>E-commerce Solutions</li>
+              <li>CMS Development</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48">
+                <path
+                  fill="currentColor"
+                  d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"
+                />
+              </svg>
+            </div>
+            <h3>Full-Stack Solutions</h3>
+            <p>
+              End-to-end application development from database design to
+              frontend interfaces. Scalable and maintainable code.
+            </p>
+            <ul class="service-features">
+              <li>Backend APIs</li>
+              <li>Database Design</li>
+              <li>Authentication Systems</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48">
+                <path
+                  fill="currentColor"
+                  d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"
+                />
+              </svg>
+            </div>
+            <h3>IoT Development</h3>
+            <p>
+              Smart device programming and connected systems using Arduino and
+              other platforms. Bring your hardware ideas to life.
+            </p>
+            <ul class="service-features">
+              <li>Arduino Programming</li>
+              <li>Sensor Integration</li>
+              <li>Automation Systems</li>
+            </ul>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Skills Section -->
     <section class="skills section" id="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Technologies</h2>
-            <p class="section-subtitle">Tools and technologies I work with</p>
-            <div class="skills-container">
-                <div class="skills-category">
-                    <h3>Frontend</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">HTML5</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">CSS</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">TypeScript</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="60"></div></div>
-                        </div>
-                    </div>
+      <div class="container">
+        <h2 class="section-title">Skills & Technologies</h2>
+        <p class="section-subtitle">Tools and technologies I work with</p>
+        <div class="skills-container">
+          <div class="skills-category">
+            <h3>Frontend</h3>
+            <div class="skill-items">
+              <div class="skill-item">
+                <span class="skill-name">HTML5</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="90"></div>
                 </div>
-                <div class="skills-category">
-                    <h3>Backend</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Node.js</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">PHP</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="70"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">MySQL</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="65"></div></div>
-                        </div>
-                    </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">CSS</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="85"></div>
                 </div>
-                <div class="skills-category">
-                    <h3>Tools & Other</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-name">Git & GitHub</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">Arduino / IoT</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <span class="skill-name">VS Code / IDEs</span>
-                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
-                        </div>
-                    </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">JavaScript</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="80"></div>
                 </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">TypeScript</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="60"></div>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="skills-category">
+            <h3>Backend</h3>
+            <div class="skill-items">
+              <div class="skill-item">
+                <span class="skill-name">Node.js</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="75"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">PHP</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="70"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">MySQL</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="65"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="skills-category">
+            <h3>Tools & Other</h3>
+            <div class="skill-items">
+              <div class="skill-item">
+                <span class="skill-name">Git & GitHub</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="80"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">Arduino / IoT</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="75"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <span class="skill-name">VS Code / IDEs</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" data-progress="90"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects in Practice</h2>
+        <p class="section-subtitle">
+          Selected work that shows how I solve problems from idea to deployment
+        </p>
+        <div class="project-details-grid">
+          <article class="project-detail-card">
+            <div class="project-detail-heading">
+              <span class="project-number">01</span>
+              <div>
+                <h3>Agricrop React App</h3>
+                <p class="project-role">Lead Developer</p>
+              </div>
+            </div>
+            <dl class="project-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>
+                  Farmers need practical guidance to identify crop issues and
+                  improve productivity.
+                </dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>React, TypeScript, CSS, REST APIs, and Render.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>
+                  Built the responsive interface, connected the intelligent
+                  agriculture workflows, and shaped the user experience.
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>
+                  Deployed a working agriculture assistant that makes
+                  crop-health information easier to access.
+                </dd>
+              </div>
+            </dl>
+            <a
+              class="project-evidence"
+              href="https://cropwise-frontend.onrender.com"
+              target="_blank"
+              rel="noopener"
+              >View live evidence <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <article class="project-detail-card">
+            <div class="project-detail-heading">
+              <span class="project-number">02</span>
+              <div>
+                <h3>SPADES Portal</h3>
+                <p class="project-role">Frontend Developer</p>
+              </div>
+            </div>
+            <dl class="project-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>
+                  Student organization officers and applicants needed one place
+                  to manage elections and initiatives.
+                </dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>React, TypeScript, CSS, component-based UI, and Render.</dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>
+                  Created reusable views, organized information architecture,
+                  and implemented responsive layouts for different user flows.
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>
+                  Delivered a deployed portal that keeps election and
+                  organization activity visible and organized.
+                </dd>
+              </div>
+            </dl>
+            <a
+              class="project-evidence"
+              href="https://spade-website-frontend.onrender.com"
+              target="_blank"
+              rel="noopener"
+              >View live evidence <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <article class="project-detail-card">
+            <div class="project-detail-heading">
+              <span class="project-number">03</span>
+              <div>
+                <h3>Scientific Calculator</h3>
+                <p class="project-role">Solo Developer</p>
+              </div>
+            </div>
+            <dl class="project-facts">
+              <div>
+                <dt>Problem</dt>
+                <dd>
+                  Students and everyday users need quick access to basic and
+                  advanced calculations in the browser.
+                </dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>
+                  HTML, CSS, JavaScript, browser event handling, and Render.
+                </dd>
+              </div>
+              <div>
+                <dt>Contribution</dt>
+                <dd>
+                  Implemented calculator operations, input handling, interface
+                  states, and a focused responsive layout.
+                </dd>
+              </div>
+              <div>
+                <dt>Outcome</dt>
+                <dd>
+                  Published a functional tool with an efficient interface for
+                  basic through advanced operations.
+                </dd>
+              </div>
+            </dl>
+            <a
+              class="project-evidence"
+              href="https://sciencetific-calculator.onrender.com"
+              target="_blank"
+              rel="noopener"
+              >View live evidence <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gap Analysis Section -->
+    <section class="gap-analysis section" id="gap-analysis">
+      <div class="container">
+        <div class="gap-analysis-intro">
+          <div>
+            <h2 class="section-title">Software Engineering Growth Plan</h2>
+            <p class="section-subtitle">
+              The capabilities I am strengthening next, and how I will turn each
+              gap into project evidence
+            </p>
+          </div>
+          <span class="roadmap-label">2026 roadmap</span>
+        </div>
+        <div class="roadmap">
+          <article class="roadmap-item">
+            <span class="roadmap-step">01</span>
+            <div>
+              <h3>Cloud Computing</h3>
+              <p>
+                <strong>Current:</strong> Comfortable deploying frontend
+                projects. <strong>Target:</strong> Design and operate
+                cloud-backed applications.
+              </p>
+              <p class="roadmap-plan">
+                <strong>Plan:</strong> Complete AWS Cloud Practitioner study,
+                then deploy a full-stack project with managed storage and
+                monitoring.
+              </p>
+            </div>
+          </article>
+          <article class="roadmap-item">
+            <span class="roadmap-step">02</span>
+            <div>
+              <h3>Automated Testing & CI/CD</h3>
+              <p>
+                <strong>Current:</strong> Test features manually during
+                development. <strong>Target:</strong> Ship changes with reliable
+                automated checks.
+              </p>
+              <p class="roadmap-plan">
+                <strong>Plan:</strong> Learn Jest and Playwright, add coverage
+                to a portfolio app, and build a GitHub Actions pipeline.
+              </p>
+            </div>
+          </article>
+          <article class="roadmap-item">
+            <span class="roadmap-step">03</span>
+            <div>
+              <h3>Data Structures & Algorithms</h3>
+              <p>
+                <strong>Current:</strong> Apply everyday programming logic.
+                <strong>Target:</strong> Choose efficient solutions confidently
+                in technical interviews and production code.
+              </p>
+              <p class="roadmap-plan">
+                <strong>Plan:</strong> Practice arrays, trees, graphs, and
+                complexity analysis weekly using a structured problem set.
+              </p>
+            </div>
+          </article>
+          <article class="roadmap-item">
+            <span class="roadmap-step">04</span>
+            <div>
+              <h3>Cybersecurity Fundamentals</h3>
+              <p>
+                <strong>Current:</strong> Build basic authentication and forms.
+                <strong>Target:</strong> Protect applications and user data by
+                default.
+              </p>
+              <p class="roadmap-plan">
+                <strong>Plan:</strong> Study OWASP Top 10, practice secure API
+                patterns, and audit one existing project for common
+                vulnerabilities.
+              </p>
+            </div>
+          </article>
+          <article class="roadmap-item">
+            <span class="roadmap-step">05</span>
+            <div>
+              <h3>System Design</h3>
+              <p>
+                <strong>Current:</strong> Build complete small applications.
+                <strong>Target:</strong> Plan maintainable systems that can grow
+                with their users.
+              </p>
+              <p class="roadmap-plan">
+                <strong>Plan:</strong> Study APIs, caching, databases, and
+                architecture diagrams, then document the design of a scalable
+                capstone project.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Portfolio Section -->
     <section class="portfolio section" id="portfolio">
-        <div class="container">
-            <h2 class="section-title">My Portfolio</h2>
-            <p class="section-subtitle">Recent projects and case studies</p>
-            <div class="portfolio-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="web">Web Dev</button>
-                <button class="filter-btn" data-filter="iot">IoT</button>
-                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-            </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-card" data-category="web">
-                    <div class="portfolio-image">
-                        <img src="img/agricrop.png" alt="Agricrop React App" class="portfolio-img">
-                        <div class="portfolio-overlay">
-                            <a href="https://cropwise-frontend.onrender.com" target="_blank" rel="noopener" class="portfolio-link" title="View Project"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></a>
-                            <a href="#" class="portfolio-link" title="View Code"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                    <h3>Agricrop React App</h3>
-                    <p>An AI-powered agriculture assistant designed to help farmers improve crop health and productivity. It combines three intelligent systems:</p>
-                    <div class="portfolio-tags">
-                        <span>React</span>
-                        <span>CSS</span>
-                        <span>Typescript</span>
-                    </div>
-                    </div>
-                </div>
-                <div class="portfolio-card" data-category="iot">
-                    <div class="portfolio-image">
-                        <img src="img/CALCULATOR.png" alt="Scientific Calculator" class="portfolio-img">
-                        <div class="portfolio-overlay">
-                            <a href="https://sciencetific-calculator.onrender.com" target="_blank" rel="noopener" class="portfolio-link" title="View Project"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></a>
-                            <a href="#" class="portfolio-link" title="View Code"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <h3>Scientific Calculator</h3>
-                        <p>A functional scientific calculator capable of performing basic to advanced mathematical operations with an efficient and user-friendly design.</p>
-                        <div class="portfolio-tags">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card" data-category="fullstack">
-                    <div class="portfolio-image">
-                        <img src="img/todo.png" alt="To-Do List Application" class="portfolio-img">
-                        <div class="portfolio-overlay">
-                            <a href="https://todolist-eejc.onrender.com" target="_blank" rel="noopener" class="portfolio-link" title="View Project"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></a>
-                            <a href="#" class="portfolio-link" title="View Code"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <h3>To-Do List</h3>
-                        <p>A simple to-do list application that allows users to add, edit, and delete tasks with a user-friendly interface.</p>
-                        <div class="portfolio-tags">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">My Portfolio</h2>
+        <p class="section-subtitle">Recent projects and case studies</p>
+        <div class="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Dev</button>
+          <button class="filter-btn" data-filter="iot">IoT</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
         </div>
+        <div class="portfolio-grid">
+          <div class="portfolio-card" data-category="web">
+            <div class="portfolio-image">
+              <img
+                src="img/agricrop.png"
+                alt="Agricrop React App"
+                class="portfolio-img"
+              />
+              <div class="portfolio-overlay">
+                <a
+                  href="https://cropwise-frontend.onrender.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="portfolio-link"
+                  title="View Project"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                    /></svg
+                ></a>
+                <a href="#" class="portfolio-link" title="View Code"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Agricrop React App</h3>
+              <p>
+                An AI-powered agriculture assistant designed to help farmers
+                improve crop health and productivity. It combines three
+                intelligent systems:
+              </p>
+              <div class="portfolio-tags">
+                <span>React</span>
+                <span>CSS</span>
+                <span>Typescript</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-card" data-category="web">
+            <div class="portfolio-image">
+              <img
+                src="img/spades.png"
+                alt="Spades Portal"
+                class="portfolio-img"
+              />
+              <div class="portfolio-overlay">
+                <a
+                  href="https://spade-website-frontend.onrender.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="portfolio-link"
+                  title="View Project"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                    /></svg
+                ></a>
+                <a href="#" class="portfolio-link" title="View Code"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Spades Portal</h3>
+              <p>
+                Built for SPADES officers and applicants to manage elections,
+                track initiatives, and stay aligned across the organization.
+              </p>
+              <div class="portfolio-tags">
+                <span>React</span>
+                <span>CSS</span>
+                <span>Typescript</span>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-card" data-category="iot">
+            <div class="portfolio-image">
+              <img
+                src="img/CALCULATOR.png"
+                alt="Scientific Calculator"
+                class="portfolio-img"
+              />
+              <div class="portfolio-overlay">
+                <a
+                  href="https://sciencetific-calculator.onrender.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="portfolio-link"
+                  title="View Project"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                    /></svg
+                ></a>
+                <a href="#" class="portfolio-link" title="View Code"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>Scientific Calculator</h3>
+              <p>
+                A functional scientific calculator capable of performing basic
+                to advanced mathematical operations with an efficient and
+                user-friendly design.
+              </p>
+              <div class="portfolio-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-card" data-category="fullstack">
+            <div class="portfolio-image">
+              <img
+                src="img/todo.png"
+                alt="To-Do List Application"
+                class="portfolio-img"
+              />
+              <div class="portfolio-overlay">
+                <a
+                  href="https://todolist-eejc.onrender.com"
+                  target="_blank"
+                  rel="noopener"
+                  class="portfolio-link"
+                  title="View Project"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                    /></svg
+                ></a>
+                <a href="#" class="portfolio-link" title="View Code"
+                  ><svg viewBox="0 0 24 24" width="24" height="24">
+                    <path
+                      fill="currentColor"
+                      d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <h3>To-Do List</h3>
+              <p>
+                A simple to-do list application that allows users to add, edit,
+                and delete tasks with a user-friendly interface.
+              </p>
+              <div class="portfolio-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Why Choose Me Section (replacing Testimonials) -->
     <section class="why-choose section" id="why-choose">
-        <div class="container">
-            <h2 class="section-title">Why Choose Me?</h2>
-            <p class="section-subtitle">What sets me apart as a developer</p>
-            <div class="why-grid">
-                <div class="why-card">
-                    <div class="why-icon">🚀</div>
-                    <h3>Fast Learner</h3>
-                    <p>I quickly adapt to new technologies and frameworks. When I don't know something, I learn it efficiently to deliver quality results.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">💡</div>
-                    <h3>Real Projects</h3>
-                    <p>All my portfolio projects are fully functional applications I've built from scratch. They demonstrate my practical skills and dedication.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">🎯</div>
-                    <h3>Attention to Detail</h3>
-                    <p>I focus on creating clean, well-structured code and polished user interfaces that work seamlessly across all devices.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">🤝</div>
-                    <h3>Great Communication</h3>
-                    <p>I believe clear communication is key to successful projects. I keep clients updated and respond promptly to all inquiries.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">💰</div>
-                    <h3>Affordable Rates</h3>
-                    <p>As I'm building my client base, I offer competitive rates without compromising on quality. Great value for your investment.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">⚡</div>
-                    <h3>Dedicated Support</h3>
-                    <p>I provide ongoing support and am committed to your project's success long after delivery. Your satisfaction is my priority.</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">Why Choose Me?</h2>
+        <p class="section-subtitle">What sets me apart as a developer</p>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">🚀</div>
+            <h3>Fast Learner</h3>
+            <p>
+              I quickly adapt to new technologies and frameworks. When I don't
+              know something, I learn it efficiently to deliver quality results.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">💡</div>
+            <h3>Real Projects</h3>
+            <p>
+              All my portfolio projects are fully functional applications I've
+              built from scratch. They demonstrate my practical skills and
+              dedication.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🎯</div>
+            <h3>Attention to Detail</h3>
+            <p>
+              I focus on creating clean, well-structured code and polished user
+              interfaces that work seamlessly across all devices.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🤝</div>
+            <h3>Great Communication</h3>
+            <p>
+              I believe clear communication is key to successful projects. I
+              keep clients updated and respond promptly to all inquiries.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">💰</div>
+            <h3>Affordable Rates</h3>
+            <p>
+              As I'm building my client base, I offer competitive rates without
+              compromising on quality. Great value for your investment.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Dedicated Support</h3>
+            <p>
+              I provide ongoing support and am committed to your project's
+              success long after delivery. Your satisfaction is my priority.
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Contact Section -->
     <section class="contact section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Let's discuss your next project</p>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's work together</h3>
-                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            <span>Philippines</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                            <span>alixjhonescoba@gmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            <span>+63 XXX XXX XXXX</span>
-                        </div>
-                    </div>
-                    <div class="contact-social">
-                        <a href="https://github.com/Alixjhon" target="_blank" rel="noopener" class="social-btn">GitHub</a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn">Twitter</a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required>
-                        <span class="error-message"></span>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                        <span class="error-message"></span>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
-                        <span class="error-message"></span>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                        <span class="error-message"></span>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-submit">
-                        <span class="btn-text">Send Message</span>
-                        <span class="btn-loading">Sending...</span>
-                    </button>
-                    <p class="form-note" id="formNote" aria-live="polite">
-                        Messages are sent directly to alixjhonescoba@gmail.com.
-                    </p>
-                </form>
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Let's discuss your next project</p>
+        <div class="contact-content">
+          <div class="contact-info">
+            <h3>Let's work together</h3>
+            <p>
+              I'm always open to discussing new projects, creative ideas, or
+              opportunities to be part of your vision. Feel free to reach out!
+            </p>
+            <div class="contact-details">
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path
+                    fill="currentColor"
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                  />
+                </svg>
+                <span>Philippines</span>
+              </div>
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path
+                    fill="currentColor"
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+                  />
+                </svg>
+                <span>alixjhonescoba@gmail.com</span>
+              </div>
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path
+                    fill="currentColor"
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                  />
+                </svg>
+                <span>+63 XXX XXX XXXX</span>
+              </div>
             </div>
+            <div class="contact-social">
+              <a
+                href="https://github.com/Alixjhon"
+                target="_blank"
+                rel="noopener"
+                class="social-btn"
+                >GitHub</a
+              >
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener"
+                class="social-btn"
+                >LinkedIn</a
+              >
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener"
+                class="social-btn"
+                >Twitter</a
+              >
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="John Doe"
+                required
+              />
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john@example.com"
+                required
+              />
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Project Inquiry"
+                required
+              />
+              <span class="error-message"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your project..."
+                required
+              ></textarea>
+              <span class="error-message"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading">Sending...</span>
+            </button>
+            <p class="form-note" id="formNote" aria-live="polite">
+              Messages are sent directly to alixjhonescoba@gmail.com.
+            </p>
+          </form>
         </div>
+      </div>
     </section>
 
     <!-- Pricing Section -->
     <section class="pricing section" id="pricing">
-        <div class="container">
-            <h2 class="section-title">Pricing Plans</h2>
-            <p class="section-subtitle">Affordable rates for quality work</p>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-header">
-                        <h3>Beginner</h3>
-                        <div class="pricing-price">
-                            <span class="currency">₱</span>
-                            <span class="amount">3,000</span>
-                            <span class="period">starting at</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>✓ Up to 3 Pages</li>
-                        <li>✓ Responsive Design</li>
-                        <li>✓ Contact Form</li>
-                        <li>✓ Social Media Integration</li>
-                        <li>✓ 2 Weeks Support</li>
-                        <li class="disabled">✗ E-commerce Features</li>
-                        <li class="disabled">✗ Custom Backend</li>
-                    </ul>
-                    <a href="#contact" class="btn btn-secondary pricing-btn">Get Started</a>
-                </div>
-                <div class="pricing-card featured">
-                    <div class="pricing-badge">Best Value</div>
-                    <div class="pricing-header">
-                        <h3>Standard</h3>
-                        <div class="pricing-price">
-                            <span class="currency">₱</span>
-                            <span class="amount">5,000</span>
-                            <span class="period">starting at</span>
-                        </div>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>✓ Up to 8 Pages</li>
-                        <li>✓ Responsive Design</li>
-                        <li>✓ Contact Form</li>
-                        <li>✓ Social Media Integration</li>
-                        <li>✓ Basic SEO Setup</li>
-                        <li>✓ Blog/News Section</li>
-                        <li>✓ 1 Month Support</li>
-                    </ul>
-                    <a href="#contact" class="btn btn-primary pricing-btn">Get Started</a>
-                </div>
+      <div class="container">
+        <h2 class="section-title">Pricing Plans</h2>
+        <p class="section-subtitle">Affordable rates for quality work</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Beginner</h3>
+              <div class="pricing-price">
+                <span class="currency">₱</span>
+                <span class="amount">3,000</span>
+                <span class="period">starting at</span>
+              </div>
             </div>
+            <ul class="pricing-features">
+              <li>✓ Up to 3 Pages</li>
+              <li>✓ Responsive Design</li>
+              <li>✓ Contact Form</li>
+              <li>✓ Social Media Integration</li>
+              <li>✓ 2 Weeks Support</li>
+              <li class="disabled">✗ E-commerce Features</li>
+              <li class="disabled">✗ Custom Backend</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary pricing-btn"
+              >Get Started</a
+            >
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-badge">Best Value</div>
+            <div class="pricing-header">
+              <h3>Standard</h3>
+              <div class="pricing-price">
+                <span class="currency">₱</span>
+                <span class="amount">5,000</span>
+                <span class="period">starting at</span>
+              </div>
+            </div>
+            <ul class="pricing-features">
+              <li>✓ Up to 8 Pages</li>
+              <li>✓ Responsive Design</li>
+              <li>✓ Contact Form</li>
+              <li>✓ Social Media Integration</li>
+              <li>✓ Basic SEO Setup</li>
+              <li>✓ Blog/News Section</li>
+              <li>✓ 1 Month Support</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary pricing-btn"
+              >Get Started</a
+            >
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- FAQ Section -->
     <section class="faq section" id="faq">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-subtitle">Get answers to common questions</p>
-            <div class="faq-container">
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <span>How long does a typical project take?</span>
-                        <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Project timelines vary based on complexity. A basic website typically takes 1-2 weeks, while more complex full-stack applications or IoT projects may take 4-8 weeks. I'll provide a detailed timeline after understanding your requirements.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <span>What is your payment structure?</span>
-                        <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>I typically work with a 50% upfront payment and 50% upon project completion. For larger projects, we can arrange milestone-based payments. This ensures both parties are committed and protected throughout the project.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <span>Do you provide ongoing support?</span>
-                        <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes! All projects include a support period ranging from 1-6 months depending on the package. After that, I offer maintenance packages to keep your project running smoothly with updates and bug fixes.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <span>Can you work with my existing designs?</span>
-                        <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Absolutely! I can work with your existing designs, wireframes, or mockups. Just provide the design files (Figma, Adobe XD, Sketch, etc.) and I'll bring them to life with clean, functional code.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        <span>What technologies do you specialize in?</span>
-                        <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>I specialize in modern web technologies including HTML5, CSS3, JavaScript, TypeScript, Node.js, PHP, and databases like MySQL and MongoDB. For IoT projects, I work with Arduino and various sensor platforms.</p>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Get answers to common questions</p>
+        <div class="faq-container">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How long does a typical project take?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Project timelines vary based on complexity. A basic website
+                typically takes 1-2 weeks, while more complex full-stack
+                applications or IoT projects may take 4-8 weeks. I'll provide a
+                detailed timeline after understanding your requirements.
+              </p>
             </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What is your payment structure?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                I typically work with a 50% upfront payment and 50% upon project
+                completion. For larger projects, we can arrange milestone-based
+                payments. This ensures both parties are committed and protected
+                throughout the project.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do you provide ongoing support?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes! All projects include a support period ranging from 1-6
+                months depending on the package. After that, I offer maintenance
+                packages to keep your project running smoothly with updates and
+                bug fixes.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can you work with my existing designs?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Absolutely! I can work with your existing designs, wireframes,
+                or mockups. Just provide the design files (Figma, Adobe XD,
+                Sketch, etc.) and I'll bring them to life with clean, functional
+                code.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What technologies do you specialize in?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"
+                />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                I specialize in modern web technologies including HTML5, CSS3,
+                JavaScript, TypeScript, Node.js, PHP, and databases like MySQL
+                and MongoDB. For IoT projects, I work with Arduino and various
+                sensor platforms.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Call to Action Section -->
     <section class="cta section">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Start Your Project?</h2>
-                <p>Let's turn your ideas into reality. Get in touch today for a free consultation and quote.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary btn-large">Get Free Quote</a>
-                    <a href="#portfolio" class="btn btn-secondary btn-large">View Portfolio</a>
-                </div>
-            </div>
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Start Your Project?</h2>
+          <p>
+            Let's turn your ideas into reality. Get in touch today for a free
+            consultation and quote.
+          </p>
+          <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary btn-large"
+              >Get Free Quote</a
+            >
+            <a href="#portfolio" class="btn btn-secondary btn-large"
+              >View Portfolio</a
+            >
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#home" class="footer-logo">Alix<span>.dev</span></a>
-                    <p>Building digital experiences with passion and precision.</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="#services">Web Development</a></li>
-                        <li><a href="#services">Full-Stack Solutions</a></li>
-                        <li><a href="#services">IoT Development</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Alix John Escobal. All rights reserved.</p>
-            </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <a href="#home" class="footer-logo">Alix<span>.dev</span></a>
+            <p>Building digital experiences with passion and precision.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">Web Development</a></li>
+              <li><a href="#services">Full-Stack Solutions</a></li>
+              <li><a href="#services">IoT Development</a></li>
+            </ul>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Alix John Escobal. All rights reserved.</p>
+        </div>
+      </div>
     </footer>
 
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <path
+          fill="currentColor"
+          d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"
+        />
+      </svg>
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="emailjs-config.js"></script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
